@@ -6,7 +6,7 @@
 
 <!-- automd:compat -->
 - **DSH Compatibility**: `>=0.4.0-rc.1 <0.5.0-0`
-- **Node.js**: `>=24.9.0 <25`
+- **Node.js**: `>=24.9.0 <25 || >=26.13.1`
 - **Data Flow**: Local-first RSS/transcript store; fetches user-subscribed RSS feeds only when requested
 - **License**: Apache-2.0
 <!-- /automd:compat -->
