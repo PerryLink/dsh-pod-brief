@@ -1,5 +1,9 @@
 # dsh-pod-brief
 
+[![npm version](https://img.shields.io/npm/v/dsh-pod-brief?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-pod-brief)
+[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
+[![dshfind downloads](https://dshfind.com/api/badge/PerryLink/dsh-pod-brief?metric=downloads)](https://dshfind.com/plugins/PerryLink/dsh-pod-brief?ref=badge)
+
 简体中文 | [English](README-en.md)
 
 **面向 DeepSeek Harness 的播客精读与章节速览卡插件：支持标准 RSS、Apple Podcasts 与小宇宙 Show Notes 解析、体积上限与音频 SHA-256 去重、静音点切分计划（无缝衔接 `dsh-avbrief`）及 `[MM:SS]` 章节卡导出。**
@@ -33,6 +37,11 @@ dsh --profile <name> --dump-config | Select-String 'perrylink-pod-brief'
 > 解析这段小宇宙播客的 Show Notes，结合静音点生成每段约 10 分钟的 `dsh-avbrief` 转写切分计划，并导出一份带 `[MM:SS]` 时间戳的章节速览卡。
 
 卸载请执行 `dsh plugin --profile <name> remove dsh-pod-brief`。
+
+
+### 从 DSH Desktop 市场安装
+
+所有 PerryLink 插件均可在 DSH Desktop 内置市场中浏览：**市场 → 来源 → 添加来源 → 粘贴** `https://perrylink-dsh-catalog.perrylink.workers.dev/catalog-source.json` **→ 选中**。安装仍需通过市场的 npm 身份校验与你的确认。
 
 ## 核心能力
 
@@ -73,7 +82,7 @@ dsh --profile <name> --dump-config | Select-String 'perrylink-pod-brief'
 
 - **DeepSeek Harness**：`>=0.4.0-rc.1 <0.5.0-0`
 - **Node.js**：`>=24.9.0 <25`
-- **Peer Dependencies**：`@deepseek-ai/dsh-tools >=0.4.0-rc.1 <0.5.0-0`、`cordis ^4.0.0`
+- **Peer Dependencies**：`@deepseek-ai/dsh-tools >=0.4.0-rc.1 <0.5.0-0`、`@deepseek-ai/cordis >=4.0.5 <5.0.0`
 
 ## FAQ
 
