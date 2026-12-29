@@ -1,6 +1,6 @@
 {
   "name": "dsh-pod-brief",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Podcast RSS/Apple/Xiaoyuzhou show-notes parser, chunk planner for dsh-avbrief, and timestamped chapter card exporter for DSH",
   "license": "Apache-2.0",
   "author": "PerryLink",
@@ -74,5 +74,13 @@
     "@deepseek-ai/dsh-tools": "0.4.0-alpha.1",
     "@types/node": "^24.0.0",
     "typescript": "^5.8.2"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/PerryLink/dsh-pod-brief.git"
+  },
+  "homepage": "https://github.com/PerryLink/dsh-pod-brief#readme",
+  "bugs": {
+    "url": "https://github.com/PerryLink/dsh-pod-brief/issues"
   }
 }
