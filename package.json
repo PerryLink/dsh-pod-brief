@@ -1,6 +1,6 @@
 {
   "name": "dsh-pod-brief",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Podcast RSS/Apple/Xiaoyuzhou show-notes parser, chunk planner for dsh-avbrief, and timestamped chapter card exporter for DSH",
   "license": "Apache-2.0",
   "author": "PerryLink",
