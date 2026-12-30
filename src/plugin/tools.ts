@@ -62,6 +62,7 @@ export function createPodBriefTools() {
       schema: { type: 'string' },
       render: (_args, value) => text(value),
     },
+    isConcurrencySafe: (args) => !args.attachAudioPath,
     async execute(args) {
       const attachAudioPath = args.attachAudioPath
         ? { ...args.attachAudioPath, maxFileMb: args.attachAudioPath.maxFileMb ?? 150 }
@@ -95,6 +96,7 @@ export function createPodBriefTools() {
       schema: { type: 'string' },
       render: (_args, value) => text(value),
     },
+    isConcurrencySafe: () => true,
     async execute(args) {
       return boundedJson(buildSilenceChunkPlan({ ...args, targetChunkSeconds: args.targetChunkSeconds ?? 600 }))
     },
@@ -117,6 +119,7 @@ export function createPodBriefTools() {
       schema: { type: 'string' },
       render: (_args, value) => text(value),
     },
+    isConcurrencySafe: (args) => !args.outputPath,
     async execute(args) {
       return boundedJson(
         exportChapterCards({

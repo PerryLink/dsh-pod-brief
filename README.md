@@ -9,7 +9,7 @@
 **面向 DeepSeek Harness 的播客精读与章节速览卡插件：支持标准 RSS、Apple Podcasts 与小宇宙 Show Notes 解析、体积上限与音频 SHA-256 去重、静音点切分计划（无缝衔接 `dsh-avbrief`）及 `[MM:SS]` 章节卡导出。**
 
 <!-- automd:compat -->
-DSH `>=0.4.0-rc.1 <0.5.0-0` · Node `>=24.9.0 <25 || >=26.13.1` · Apache-2.0 · Zero native deps
+DSH `>=0.4.0-rc.1 <0.5.0-0`（已适配 `0.4.1-alpha.1` PTC 默认模式） · Node `^24.22.3 || >=26.13.1` · Apache-2.0 · Zero native deps
 <!-- /automd:compat -->
 
 > **双轴隐私边界**：轴1 执行隔离：`Plugin Local-Only`（RSS/Show Notes 解析、音频哈希校验、静音切分规划与 Markdown 章节卡导出均在本地完成，零外联）；轴2 端到端数据边界：`Egress: Unknown (Host-Managed)`（单集 Show Notes 与章节卡片摘要会进入宿主 LLM 上下文，取决于宿主机模型端点）。
@@ -80,8 +80,8 @@ dsh --profile <name> --dump-config | Select-String 'perrylink-pod-brief'
 
 ## 兼容性
 
-- **DeepSeek Harness**：`>=0.4.0-rc.1 <0.5.0-0`
-- **Node.js**：`>=24.9.0 <25 || >=26.13.1`
+- **DeepSeek Harness**：`>=0.4.0-rc.1 <0.5.0-0`（已适配 `0.4.1-alpha.1` PTC 默认模式）
+- **Node.js**：`^24.22.3 || >=26.13.1`
 - **Peer Dependencies**：`@deepseek-ai/dsh-tools >=0.4.0-rc.1 <0.5.0-0`、`@deepseek-ai/cordis >=4.0.5 <5.0.0`
 
 ## FAQ
