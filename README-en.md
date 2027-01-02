@@ -1,85 +1,70 @@
+<div align="center">
+
 # dsh-pod-brief
 
-[简体中文](README.md) | English
+**Podcast show-notes parser and chapter card plugin for DeepSeek Harness: locally parses standard RSS, Apple Podcasts, and Xiaoyuzhou show notes, enforces a 150 MB audio cap with SHA-256 deduplication, plans silence-aligned chunks for `dsh-avbrief`, and exports `[MM:SS]` chapter cards.**
 
-> Podcast RSS feed monitor, episode metadata harvester, chaptered transcript indexer, and knowledge-card exporter (`perrylink-pod-brief`).
+[简体中文](README.md) | **English** | [繁體中文](README-zh-TW.md) | [日本語](README-ja.md) | [한국어](README-ko.md) | [हिन्दी](README-hi.md) | [Español](README-es.md) | [Português](README-pt.md) | [Français](README-fr.md) | [Deutsch](README-de.md) | [Русский](README-ru.md)
 
-<!-- automd:compat -->
-- **DSH Compatibility**: `>=0.4.0-rc.1 <0.5.0-0`
-- **Node.js**: `>=24.9.0 <25 || >=26.13.1`
-- **Data Flow**: Local-first RSS/transcript store; fetches user-subscribed RSS feeds only when requested
-- **License**: Apache-2.0
-<!-- /automd:compat -->
+`v0.1.2` · DSH `>=0.4.0-rc.1 <0.5.0-0` · Node `^24.22.3 || >=26.13.1` · [Apache-2.0](LICENSE) · [Market Details](docs/MARKET-en.md)
 
-## Overview
+</div>
 
-`dsh-pod-brief` turns long-form podcasts into structured, timestamped reading briefs and knowledge cards. Sync your favorite podcast RSS feeds, pull episode show notes, organize transcripts into navigable chapters with timestamps, and export concise Markdown cards to your PKM system.
+`dsh-pod-brief` (Cordis row ID `perrylink-pod-brief`) is built for podcast researchers, deep listeners, and creators. Long episodes often time out in transcription pipelines and take tedious manual work to index. This plugin parses RSS XML, Apple Podcasts feeds, and Xiaoyuzhou show notes locally, builds silence-aligned chunk plans for `dsh-avbrief`, and exports Markdown chapter cards with `[MM:SS]` timestamps.
 
 ## Quick Start
 
-Install the plugin in DeepSeek Harness:
+1. Install the plugin in your DSH workspace:
 
 ```bash
-dsh plugin add dsh-pod-brief
+dsh plugin --profile <name> add dsh-pod-brief
 ```
 
-Or configure it in `cordis.patch.yml`:
+2. Verify `perrylink-pod-brief` is mounted in your profile:
 
-```yaml
-plugins:
-  perrylink-pod-brief:
-    dataDir: ~/.dsh/pod-brief
+```powershell
+dsh --profile <name> --dump-config | Select-String 'perrylink-pod-brief'
 ```
 
-**First prompt to try**:
+3. Try your first prompt:
 
-> Sync my subscribed AI podcast feeds, fetch the latest 5 episodes, structure this transcript into timestamped chapters, and export Markdown knowledge cards.
+> Parse these Xiaoyuzhou podcast show notes, build a ~10-minute silence-aligned chunk plan for `dsh-avbrief`, and export a Markdown chapter card with `[MM:SS]` timestamps.
+
+Uninstall with `dsh plugin --profile <name> remove dsh-pod-brief`. You can also browse and install via the PerryLink catalog source in DSH Desktop Market.
 
 ## Core Capabilities
 
-- **Podcast RSS/OPML Feed Sync**: Tracks subscribed feeds and detects newly published episodes (`pod_sync_feeds`).
-- **Episode & Show-Notes Fetcher**: Retrieves durations, publication dates, audio URLs, and show-note links (`pod_fetch_episodes`).
-- **Timestamped Chapter Structuring**: Segments transcripts or subtitles into labeled chapters with `[HH:MM:SS]` anchors (`pod_transcribe_chapters`).
-- **Knowledge Card Export**: Generates structured Markdown summary cards ready for Obsidian, Yuque, or Read Inbox (`pod_export_cards`).
+- **Multi-Platform RSS & Show-Notes Parsing**: Extracts episode titles, publish dates, durations, audio sizes, and `[MM:SS]` / `[HH:MM:SS]` chapter timelines with idempotent deduplication.
+- **Audio Size Guardrail & SHA-256 Deduplication**: Blocks audio over 150 MB by default (adjustable up to 500 MB) and hashes attached local audio with SHA-256 to catch duplicates.
+- **Silence-Aligned Chunk Planning**: `pod_transcribe_chapters` snaps chunk boundaries to nearby `silencePointsSec` (or splits evenly when omitted) for seamless local transcription with `dsh-avbrief`.
+- **`[MM:SS]` Chapter Card Export**: Atomically writes structured Markdown chapter cards ready for `dsh-memento` or `dsh-read-inbox`.
 
-## How It Works
+## Commands, Tools & UI
 
-1. Register or sync podcast feeds via `pod_sync_feeds`.
-2. Pull recent episodes and show notes via `pod_fetch_episodes`.
-3. Segment transcripts into chapters (`pod_transcribe_chapters`) and export reusable cards (`pod_export_cards`).
+Registers 4 core tools with no standalone Web UI:
 
-## Tools
-
-| Tool | Purpose | Side Effects |
-| --- | --- | --- |
-| `pod_sync_feeds` | Sync local OPML/RSS podcast subscriptions and detect new episodes | Writes local feed index |
-| `pod_fetch_episodes` | Retrieve episode metadata, durations, and show notes | Read-only / updates cache |
-| `pod_transcribe_chapters` | Structure episode transcripts into timestamped topical chapters | Read-only / writes chapter JSON |
-| `pod_export_cards` | Export structured Markdown knowledge cards with timestamps and takeaways | Writes Markdown files |
+| Tool | Risk Level | Purpose |
+| :--- | :--- | :--- |
+| `pod_sync_feeds` | R1 (local write) | Parses standard RSS / Apple Podcasts / Xiaoyuzhou show notes and stores them idempotently |
+| `pod_fetch_episodes` | R1 (optional metadata write) | Queries synced episodes and verifies attached local audio size and SHA-256 hash |
+| `pod_transcribe_chapters` | R0 (read-only) | Plans silence-aligned chunks for `dsh-avbrief` and normalizes `[MM:SS]` chapters |
+| `pod_export_cards` | R1 (local write) | Exports timestamped `[MM:SS]` podcast chapter summary cards in Markdown |
 
 ## Configuration
 
-| Option | Type | Default | Description |
-| --- | --- | --- | --- |
-| `dataDir` | `string` | `~/.dsh/pod-brief` | Local directory for feed cache, chapters, and exported cards |
+No extra configuration keys are required. Mounting is handled automatically by `cordis.patch.yml`:
 
-## Security & Privacy Boundaries
+```yaml
+- insert:
+    - id: perrylink-pod-brief
+      name: 'dsh-pod-brief'
+```
 
-- **User-Controlled Subscriptions**: Only accesses feeds or local transcript files you explicitly supply.
-- **No Cloud Audio Upload**: Local transcripts and notes remain on your machine.
+## Security Boundaries & Compatibility
 
-## Compatibility
-
-Tested against DeepSeek Harness `0.4.0-rc.1`, `@deepseek-ai/cordis` `4.2.x`, and Node.js `24.9+`.
-
-## FAQ
-
-**Can I use it offline with local SRT/VTT or Whisper transcripts?**
-Yes. Pass local transcript files directly to `pod_transcribe_chapters` and `pod_export_cards` without any network calls.
-
-## Ecosystem
-
-Part of the **PerryLink DSH Plugin Ecosystem**. Pairs with `dsh-read-inbox`, `dsh-cut-edl`, and `dsh-yuque-sync`.
+- **Dual-Axis Privacy Boundary**: Axis 1 Execution Isolation is `Plugin Local-Only` (all parsing, SHA-256 hashing, chunk planning, and Markdown export run locally with zero outbound network calls). Axis 2 End-to-End Data Boundary is `Egress: Unknown (Host-Managed)` (summaries enter the host LLM context according to your host model endpoint).
+- **Scope & Guardrails**: Ships no bundled heavy ASR model—transcription delegates to `dsh-avbrief`; default audio cap is 150 MB (max 500 MB).
+- **Compatibility**: DeepSeek Harness `>=0.4.0-rc.1 <0.5.0-0` (adapted for `0.4.1-alpha.1` PTC default mode); Node.js `^24.22.3 || >=26.13.1`; zero native dependencies.
 
 ## Development & License
 
@@ -88,6 +73,4 @@ pnpm install
 pnpm run check
 ```
 
-Licensed under the **Apache-2.0** License.
-
-<!-- automd:footer -->
+Released under the [Apache-2.0](LICENSE) license.

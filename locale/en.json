@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Podcast Show Notes & Chapter Cards",
+    "description": "Podcast RSS, Apple Podcasts, and Xiaoyuzhou show-notes parser for DeepSeek Harness with audio size guardrails, SHA-256 deduplication, silence-aligned chunk planning for dsh-avbrief, and [MM:SS] chapter card export.",
+    "detail": "docs/MARKET-en.md"
+  }
+}

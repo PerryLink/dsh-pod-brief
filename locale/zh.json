@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "播客精读与章节速览卡",
+    "description": "面向 DeepSeek Harness 的播客精读与章节速览卡插件：本地解析 RSS、Apple Podcasts 与小宇宙 Show Notes，提供音频体积上限与 SHA-256 去重、静音点切分计划及 [MM:SS] 章节卡导出。",
+    "detail": "docs/MARKET-zh.md"
+  }
+}
